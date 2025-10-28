@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🦋 Para ti, mi amor 🌸</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(120deg, #fff5f9, #e3f6ff, #fff0f5);
+      background-size: 400% 400%;
+      animation: gradient 12s ease infinite;
+      color: #333;
+      text-align: center;
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    @keyframes gradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    h1 {
+      font-size: 3.2em;
+      margin-top: 60px;
+      color: #ff69b4;
+      animation: fadeIn 3s ease-in-out;
+      text-shadow: 2px 2px 10px rgba(255, 255, 255, 0.8);
+    }
+
+    p {
+      font-size: 1.3em;
+      max-width: 650px;
+      margin: 20px auto;
+      line-height: 1.6;
+      color: #444;
+      animation: fadeIn 4s ease-in-out;
+    }
+
+    button {
+      background-color: #ff99cc;
+      border: none;
+      color: white;
+      padding: 15px 35px;
+      font-size: 1.2em;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 0 15px rgba(255, 105, 180, 0.4);
+      animation: fadeIn 5s ease-in-out;
+    }
+
+    button:hover {
+      background-color: #ff66b2;
+      box-shadow: 0 0 25px rgba(255, 105, 180, 0.8);
+    }
+
+    .butterflies, .flowers {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      overflow: hidden;
+      z-index: -1;
+    }
+
+    .butterfly, .flower {
+      position: absolute;
+      animation: float 10s linear infinite;
+      opacity: 0.9;
+    }
+
+    .butterfly {
+      font-size: 24px;
+      animation-name: fly;
+    }
+
+    .flower {
+      font-size: 20px;
+      animation-name: bloom;
+    }
+
+    @keyframes fly {
+      0% { transform: translateY(100vh) translateX(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-10vh) translateX(50px) rotate(360deg); opacity: 0; }
+    }
+
+    @keyframes bloom {
+      0% { transform: translateY(100vh) scale(0.8); opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    footer {
+      position: absolute;
+      bottom: 20px;
+      width: 100%;
+      color: #777;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🦋 Para ti, mi amor Andri 🌸</h1>
+  <p>
+    Solo quiero decirte que eres la luz que ilumina mis días,  
+    la calma que envuelve mi corazón,  
+    la melodía que me acompaña aun en silencio.  
+    Tu amor me da alas como las mariposas  
+    y hace florecer todo lo que tocas. 🌷  
+    Gracias por ser mi razón de sonreír cada día. Te amo💖  
+  </p>
+
+  
+  <!-- 🎵 Aquí va tu música descargada -->
+  <audio id="miCancion" src="Tú.mp3"></audio>
+
+  <!-- 🎶 Botón para iniciar la música -->
+  <button class="btn-musica" onclick="reproducirMusica()">🎵 Reproducir música</button>
+
+
+  <div class="butterflies"></div>
+  <div class="flowers"></div>
+
+  <footer>Con todo mi amor, solo para ti 🌸💗</footer>
+
+  <script>
+    function playMusic() {
+      document.getElementById("bg-music").play();
+    }
+
+    // Mariposas volando
+    const butterfliesContainer = document.querySelector('.butterflies');
+    function createButterfly() {
+      const butterfly = document.createElement('div');
+      butterfly.classList.add('butterfly');
+      butterfly.style.left = Math.random() * 100 + 'vw';
+      butterfly.style.animationDuration = 6 + Math.random() * 6 + 's';
+      butterfly.style.fontSize = 18 + Math.random() * 25 + 'px';
+      butterfly.innerHTML = '🦋';
+      butterfliesContainer.appendChild(butterfly);
+      setTimeout(() => butterfly.remove(), 10000);
+    }
+    setInterval(createButterfly, 400);
+
+    // Reproducir y pausar música
+    function reproducirMusica() {
+      const audio = document.getElementById("miCancion");
+      const boton = document.querySelector(".btn-musica");
+
+      if (audio.paused) {
+        audio.play();
+        boton.textContent = "⏸️ Pausar música";
+      } else {
+        audio.pause();
+        boton.textContent = "🎵 Reproducir música";
+      }
+    }
+    // Flores flotando
+    const flowersContainer = document.querySelector('.flowers');
+    function createFlower() {
+      const flower = document.createElement('div');
+      flower.classList.add('flower');
+      flower.style.left = Math.random() * 100 + 'vw';
+      flower.style.animationDuration = 8 + Math.random() * 5 + 's';
+      flower.style.fontSize = 20 + Math.random() * 20 + 'px';
+      const emojis = ['🌸', '🌷', '🌺', '💮'];
+      flower.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+      flowersContainer.appendChild(flower);
+      setTimeout(() => flower.remove(), 10000);
+    }
+    setInterval(createFlower, 500);  
+  </script>
+</body>
+</html>
